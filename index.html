@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Code Page</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; color: #111; }
+.label { margin: 1.25rem 0 .35rem; font-weight: 600; }
+.box { border: 1px solid #999; border-radius: 6px; padding: .75rem; background: #f6f6f6; font-family: ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; min-height: 1.2em; }
+footer { margin-top: 2rem; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Your Code Page</h1>
+<div id="got" hidden>
+<p>Code received.</p>
+<div class="label">Your code</div>
+<div class="box" id="code"></div>
+<div class="label">State</div>
+<div class="box" id="state"></div>
+</div>
+<div id="err" hidden>
+<div class="label">Error</div>
+<div class="box" id="error"></div>
+<div id="det" hidden>
+<div class="label">Details</div>
+<div class="box" id="error_description"></div>
+</div>
+</div>
+<p id="none" hidden>No code received. This is normal if you opened this page directly.</p>
+<footer>This page stores nothing and sends nothing anywhere. Copy the code above back to Claude. It works once and expires in a few minutes.</footer>
+<script>
+const p = new URLSearchParams(window.location.search);
+for (const k of ["code", "state", "error", "error_description"]) {
+  document.getElementById(k).textContent = (p.get(k) || "").slice(0, 2000);
+}
+const show = (id, on) => { document.getElementById(id).hidden = !on; };
+show("got", p.get("code"));
+show("err", p.get("error"));
+show("det", p.get("error_description"));
+show("none", !p.get("code") && !p.get("error"));
+</script>
+</body>
+</html>
